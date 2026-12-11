@@ -33,20 +33,20 @@ namespace Envms\FluentPDO;
 class Structure
 {
     private string $primaryKey;
-    private string $foreignKey;
+
+    /**
+     * @var callable|string
+     */
+    private $foreignKey;
 
     /**
      * Structure constructor.
      *
-     * @param string $primaryKey Primary key column name pattern (default: 'id')
-     * @param string $foreignKey Foreign key column name pattern (default: '%s_id')
+     * @param string          $primaryKey Primary key column name pattern (default: 'id')
+     * @param callable|string $foreignKey Foreign key column name pattern (default: '%s_id')
      */
-    public function __construct(string $primaryKey = 'id', string $foreignKey = '%s_id')
+    public function __construct(string $primaryKey = 'id', callable|string $foreignKey = '%s_id')
     {
-        if ($foreignKey === null) {
-            $foreignKey = $primaryKey;
-        }
-
         $this->primaryKey = $primaryKey;
         $this->foreignKey = $foreignKey;
     }

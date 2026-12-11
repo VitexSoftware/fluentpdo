@@ -52,12 +52,17 @@ class UpdateTest extends TestCase
 
         self::assertEquals('UPDATE country SET name = ? WHERE id = ?', $query->getQuery(false));
         self::assertEquals(['0' => 'aikavolS', '1' => '1'], $query->getParameters());
-        self::assertEquals(['id' => '1', 'name' => 'aikavolS', 'details' => '{"gdp": 90.75, "pop": 5456300, "name": "Slovensko"}'], $query2->fetch());
+
+        $row = $query2->fetch();
+        $row['details'] = json_decode($row['details'], true);
+        self::assertEquals(['id' => 1, 'name' => 'aikavolS', 'details' => ['gdp' => 90.75, 'pop' => 5456300, 'name' => 'Slovensko']], $row);
 
         $this->fluent->update('country')->set('name', 'Slovakia')->where('id', 1)->execute();
         $query3 = $this->fluent->from('country')->where('id', 1);
 
-        self::assertEquals(['id' => '1', 'name' => 'Slovakia', 'details' => '{"gdp": 90.75, "pop": 5456300, "name": "Slovensko"}'], $query3->fetch());
+        $row3 = $query3->fetch();
+        $row3['details'] = json_decode($row3['details'], true);
+        self::assertEquals(['id' => 1, 'name' => 'Slovakia', 'details' => ['gdp' => 90.75, 'pop' => 5456300, 'name' => 'Slovensko']], $row3);
     }
 
     public function testUpdateLiteral(): void

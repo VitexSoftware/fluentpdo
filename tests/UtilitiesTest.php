@@ -66,7 +66,7 @@ class UtilitiesTest extends TestCase
             ->where('id > ?', 0)
             ->orderBy('name');
 
-        $formattedQuery = Utilities::formatQuery($query);
+        $formattedQuery = Utilities::formatQuery($query->getQuery(false));
 
         self::assertEquals("SELECT user.*\nFROM user\nWHERE id > ?\nORDER BY name", $formattedQuery);
     }

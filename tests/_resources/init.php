@@ -28,3 +28,4 @@ if (getenv('TRAVIS')) {
 
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_WARNING);
 $pdo->setAttribute(PDO::ATTR_CASE, PDO::CASE_LOWER);
+$GLOBALS['pdo'] = $pdo;

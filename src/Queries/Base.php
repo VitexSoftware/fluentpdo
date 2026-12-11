@@ -51,7 +51,7 @@ abstract class Base implements \IteratorAggregate, \Stringable
     protected int $currentFetchMode;
     private float $totalTime;
     private float $executionTime;
-    private bool $object = false;
+    private bool|string|object $object = false;
 
     /**
      * BaseQuery constructor.
@@ -534,9 +534,11 @@ abstract class Base implements \IteratorAggregate, \Stringable
     private function setObjectFetchMode(\PDOStatement $result): void
     {
         if ($this->object !== false) {
-            if (class_exists($this->object)) {
+            $class = \is_object($this->object) ? $this->object::class : $this->object;
+
+            if (\is_string($class) && class_exists($class)) {
                 $this->currentFetchMode = \PDO::FETCH_CLASS;
-                $result->setFetchMode($this->currentFetchMode, $this->object);
+                $result->setFetchMode($this->currentFetchMode, $class);
             } else {
                 $this->currentFetchMode = \PDO::FETCH_OBJ;
                 $result->setFetchMode($this->currentFetchMode);
